@@ -193,7 +193,11 @@ const _methods = {
   _setStandardUniforms(forOpening, duration, actor) {
     // This is not necessarily symmetric, but I haven't figured out a way to
     // get the actual values...
-    const padding    = (actor.width - actor.meta_window.get_frame_rect().width) / 2;
+    const frameWidth = actor.meta_window.get_frame_rect().width;
+    let padding      = frameWidth > 0 ? (actor.width - frameWidth) / 2 : 0;
+    if (padding < 0 || padding > actor.width * 0.25) {
+      padding = 0;
+    }
     let isFullscreen = actor.meta_window.fullscreen;
 
     // is_maximized has been added in GNOME 49.
